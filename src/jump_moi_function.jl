@@ -226,6 +226,12 @@ end
 
 moi_function_type(::Type{<:GenericNonlinearExpr}) = MOI.ScalarNonlinearFunction
 
+# `model.subexpressions` is a `WeakKeyDict` so its keys are stored as `WeakRef`.
+# Without this method, the key lookup calls `isequal(f, w.value)` where
+# `w.value::Any`, which can be invalidated by any package defining a new `==`
+# method with an `AbstractJuMPScalar` argument.
+Base.isequal(x::GenericNonlinearExpr, y::WeakRef) = x === y.value
+
 function moi_function(model::GenericModel, f::GenericNonlinearExpr{V}) where {V}
     if (cache = get(model.subexpressions, f, nothing)) !== nothing
         return cache
