@@ -231,6 +231,7 @@ end
 
 function test_nonlinear_parameters()
     model = Model()
+    model[:unrelated] = missing
     param = @NLparameter(model, value = 1.0)
     io_test(MIME("text/plain"), param, "parameter[1] == 1.0")
     return
@@ -345,6 +346,7 @@ end
 function test_nonlinear_constraint_with_anon_param_and_subexpression()
     le = JuMP._math_symbol(MIME("text/plain"), :leq)
     model = Model()
+    model[:unrelated] = missing
     @variable(model, x)
     expr = @NLexpression(model, x + 1)
     param = @NLparameter(model, value = 1.0)
