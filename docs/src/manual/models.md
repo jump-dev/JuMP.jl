@@ -344,6 +344,26 @@ A JuMP Model
     [`variable_by_name`](@ref) or [`constraint_by_name`](@ref) to access
     specific variables or constraints.
 
+To create a dictionary providing a lookup of all variables in `model`, use [`all_variables`](@ref):
+```julia
+julia> variable_dict = Dict(name(x) => x for x in all_variables(model))
+```
+where the keys of the dictionary are each variable's `String` name.
+
+To return a list of all constraints in `model`, use [`all_constraints`](@ref):
+```julia
+julia> constraint_list = all_constraints(model; include_variable_in_set_constraints=true);
+
+julia> constraint_dict = Dict(name(c) => c for c in constraint_list)
+```
+For more information, read [Accessing constraints from a model](@ref).
+
+Similarly, model solution information can be computed as
+```julia
+julia> solution_dict = Dict(name(x) => value(x) for x in all_variables(model))
+```
+provided there has been a call to [`set_optimizer`](@ref) and then `optimize!(model)`.
+
 ### Nonlinear file formats
 
 To maintain backwards compatibility, nonlinear models in `.mof.json` and `.nl`
