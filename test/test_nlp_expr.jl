@@ -10,6 +10,7 @@ using Test
 
 import LinearAlgebra
 import MutableArithmetics as MA
+import SparseArrays
 
 function test_extension_univariate_operators(
     ModelType = Model,
@@ -1347,6 +1348,24 @@ function test_array_dot()
         MOI.get(model, MOI.ObjectiveFunction{MOI.ScalarNonlinearFunction}()),
         MOI.ScalarNonlinearFunction(:dot, Any[moi_function([x]), [2.0]]),
     )
+    return
+end
+
+# A matrix-free operator can support multiplication without element access.
+struct MatrixWithoutGetindex <: AbstractMatrix{Float64} end
+
+Base.size(::MatrixWithoutGetindex) = (2, 2)
+
+function test_moi_function_real_array_constant()
+    model = Model()
+    @variable(model, x)
+    A = [1 0; 0 2]
+    for matrix in (A, SparseArrays.sparse(A), MatrixWithoutGetindex())
+        @test moi_function(matrix) === matrix
+        f = moi_function(model, NonlinearExpr(:op, Any[x, matrix]))
+        @test f.args[1] == index(x)
+        @test f.args[2] === matrix
+    end
     return
 end
 
