@@ -25,7 +25,7 @@ function moi_function_type end
     moi_function(model::GenericModel, x::AbstractArray{<:Real})
 
 Check that `x` belongs to `model`, then return the MathOptInterface equivalent
-of the function `x`. Real-valued array constants are returned by reference.
+of the function `x`.
 
 This is equivalent to calling `check_belongs_to_model(x, model)` followed by
 `moi_function(x)`, but some methods may fuse the ownership check and conversion
