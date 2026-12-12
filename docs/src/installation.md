@@ -283,15 +283,16 @@ julia> set_attribute(
        )
 ```
 
-| Backend | Attribute value | How it computes derivatives |
-| ------- | --------------- | --------------------------- |
-| AMPL Solver Library via [AmplNLReader.jl](https://github.com/JuliaSmoothOptimizers/AmplNLReader.jl) | `AmplNLReader.Mode()` | Evaluates derivatives of scalar nonlinear expressions written in AMPL's NL file format. |
-| [ArrayDiff.jl](https://github.com/blegat/ArrayDiff.jl) | `ArrayDiff.Mode()` | Extends sparse reverse-mode AD to array operations. |
-| [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) via [GenOpt.jl](https://github.com/blegat/GenOpt.jl) | `GenOpt.DifferentiationBackend(ad)` | Applies the chosen AD backend to groups of similar constraints and terms in sums. |
-| [ExaModels.jl](https://github.com/madsuite-org/ExaModels.jl) | `ExaModels.Mode()` | Evaluates groups of similar expressions in parallel on the CPU, or on a GPU selected with the `device` keyword. |
-| [MOI.Nonlinear.ReverseAD](@ref ReverseAD) | `MOI.Nonlinear.SparseReverseMode()` | Computes sparse derivatives by reverse-mode AD. This is the default for Ipopt. |
-| [MOI.Nonlinear.SymbolicAD](@ref Use-SymbolicAD-with-JuMP) | `MOI.Nonlinear.SymbolicMode()` | Reuses symbolic derivatives for constraints with the same expression structure. |
+| Backend | Julia Package | Attribute value | How it computes derivatives |
+| ------- | ------------- | --------------- | --------------------------- |
+| [AMPL Solver Library](https://github.com/ampl/asl) | [AmplNLReader.jl](https://github.com/JuliaSmoothOptimizers/AmplNLReader.jl) | `AmplNLReader.Mode()` | Evaluates derivatives of scalar nonlinear expressions written in AMPL's NL file format. |
+| [ArrayDiff.jl](https://github.com/blegat/ArrayDiff.jl) | | `ArrayDiff.Mode()` | Extends sparse reverse-mode AD to array operations. |
+| [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) | [GenOpt.jl](https://github.com/blegat/GenOpt.jl) | `GenOpt.DifferentiationBackend(ad)` | Applies the chosen AD backend to groups of similar constraints and terms in sums. |
+| [ExaModels.jl](https://github.com/madsuite-org/ExaModels.jl) | | `ExaModels.Mode()` | Evaluates groups of similar expressions in parallel on the CPU, or on a GPU selected with the `device` keyword. |
+| [MOI.Nonlinear.ReverseAD](@ref ReverseAD) | [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl) | `MOI.Nonlinear.SparseReverseMode()` | Computes sparse derivatives by reverse-mode AD. This is the default for Ipopt. |
+| [MOI.Nonlinear.SymbolicAD](@ref Use-SymbolicAD-with-JuMP) | [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl) | `MOI.Nonlinear.SymbolicMode()` | Reuses symbolic derivatives for constraints with the same expression structure. |
 
+When the `Julia Package` column is empty, the backend itself is the package.
 The two `MOI.Nonlinear` backends come with JuMP. To use an external backend,
 install and import its Julia package. For example, to use ForwardDiff with
 GenOpt, import `GenOpt`, `DifferentiationInterface`, and `ForwardDiff`, then
