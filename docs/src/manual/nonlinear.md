@@ -203,8 +203,10 @@ decide which expressions to extract as common subexpressions.
 
 ## Automatic differentiation
 
-JuMP computes first- and second-order derivatives using sparse reverse-mode
-automatic differentiation. For details, see [ReverseAD](@ref).
+JuMP's default backend, [ReverseAD](@ref), computes sparse first- and
+second-order derivatives of nonlinear expressions. See the table of
+[automatic differentiation backends](@ref Automatic-differentiation-backends)
+to choose a different backend for your solver.
 
 For a tutorial on how to construct and query the derivatives, see
 [Computing Hessians](@ref).
@@ -532,13 +534,11 @@ op_square_2 = model[:op_square]
 
 ### Automatic differentiation
 
-JuMP computes first- and second-order derivatives of expressions using
-[ReverseAD](@ref), which implements sparse reverse-mode automatic
-differentiation. However, because [ReverseAD](@ref) requires the algebraic
-expression as input, JuMP cannot use [ReverseAD](@ref) to differentiate
-user-defined operators.
+JuMP's default backend, [ReverseAD](@ref), requires the algebraic expression
+as input. JuMP therefore needs derivatives for each user-defined operator
+that appears in the expression.
 
-Instead, unless [Gradients and Hessians](@ref) are explicitly provided,
+Unless [Gradients and Hessians](@ref) are explicitly provided,
 user-defined operators must support automatic differentiation by
 [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl).
 

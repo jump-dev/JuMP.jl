@@ -261,6 +261,42 @@ and [NLPModelsAlgencan.jl](https://github.com/pjssilva/NLPModelsAlgencan.jl).
 Consult the [JuliaSmoothOptimizers documentation](https://jso.dev) for a complete
 list of solvers.
 
+## Automatic differentiation backends
+
+Some nonlinear solvers let you choose the automatic differentiation (AD)
+backend that computes derivatives of the objective and constraints. For example,
+to use symbolic differentiation with Ipopt, set the
+[`MOI.AutomaticDifferentiationBackend`](@ref) attribute before adding variables
+or constraints.
+
+```jldoctest
+julia> using JuMP
+
+julia> import Ipopt
+
+julia> model = Model(Ipopt.Optimizer);
+
+julia> set_attribute(
+           model,
+           MOI.AutomaticDifferentiationBackend(),
+           MOI.Nonlinear.SymbolicMode(),
+       )
+```
+
+| Backend | Attribute value | How it computes derivatives |
+| ------- | --------------- | --------------------------- |
+| AMPL Solver Library via [AmplNLReader.jl](https://github.com/JuliaSmoothOptimizers/AmplNLReader.jl) | `AmplNLReader.Mode()` | Evaluates derivatives of scalar nonlinear expressions written in AMPL's NL file format. |
+| [ArrayDiff.jl](https://github.com/blegat/ArrayDiff.jl) | `ArrayDiff.Mode()` | Extends sparse reverse-mode AD to array operations. |
+| [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) via [GenOpt.jl](https://github.com/blegat/GenOpt.jl) | `GenOpt.DifferentiationBackend(ad)` | Applies the chosen AD backend to groups of similar constraints and terms in sums. |
+| [ExaModels.jl](https://github.com/madsuite-org/ExaModels.jl) | `ExaModels.Mode()` | Evaluates groups of similar expressions in parallel on the CPU, or on a GPU selected with the `device` keyword. |
+| [MOI.Nonlinear.ReverseAD](@ref ReverseAD) | `MOI.Nonlinear.SparseReverseMode()` | Computes sparse derivatives by reverse-mode AD. This is the default for Ipopt. |
+| [MOI.Nonlinear.SymbolicAD](@ref Use-SymbolicAD-with-JuMP) | `MOI.Nonlinear.SymbolicMode()` | Reuses symbolic derivatives for constraints with the same expression structure. |
+
+The two `MOI.Nonlinear` backends come with JuMP. To use an external backend,
+install and import its Julia package. For example, to use ForwardDiff with
+GenOpt, import `GenOpt`, `DifferentiationInterface`, and `ForwardDiff`, then
+use `DifferentiationInterface.AutoForwardDiff()` as `ad`.
+
 ## Common installation issues
 
 !!! tip
