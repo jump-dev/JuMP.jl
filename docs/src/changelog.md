@@ -7,7 +7,7 @@ CurrentModule = JuMP
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Version v1.33.0 (November 19, 2026)
+## Version v1.33.0 (December 12, 2026)
 
 ### Added
 
@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - Fixed result type of broadcasting between sparse matrices (#4272)
  - Fixed a type instability in `VariableInfo` (#4285)
  - Fixed copying constraint shapes in `copy_model` (#4281)
+ - Fixed objective coefficient ranges in [`lp_sensitivity_report`](@ref) for
+   models with free nonbasic variables (#4287)
+ - Fixed [`moi_function`](@ref) to preserve real array constants, including
+   sparse matrices and matrix-free operators that do not support indexing (#4292)
 
 ### Other
 
@@ -27,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - Fix formatting for latest JuliaFormatter (#4279)
  - Added `MFAOA.jl` to the solver list (#4283)
  - Set result counts when populating mock solutions in tests (#4284)
+ - Fixed spacing in mathematical formulations in the documentation (#4289)
 
 ## Version v1.32.1 (October 7, 2026)
 
