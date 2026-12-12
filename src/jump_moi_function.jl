@@ -22,6 +22,7 @@ function moi_function_type end
 """
     moi_function(model::GenericModel, x::AbstractJuMPScalar)
     moi_function(model::GenericModel, x::AbstractArray{<:AbstractJuMPScalar})
+    moi_function(model::GenericModel, x::AbstractArray{<:Real})
 
 Check that `x` belongs to `model`, then return the MathOptInterface equivalent
 of the function `x`.
@@ -570,6 +571,8 @@ jump_function(::GenericModel{T}, x::Number) where {T} = convert(T, x)
 # `moi_function(AbstractArray{<:AbstractVariableRef})`
 moi_function(x::AbstractArray) = moi_function.(x)
 
+moi_function(x::AbstractArray{<:Real}) = x
+
 function moi_function(x::AbstractArray{AbstractJuMPScalar})
     return error(
         """
@@ -594,6 +597,8 @@ function moi_function(x::AbstractArray{AbstractJuMPScalar})
         """,
     )
 end
+
+check_belongs_to_model(::AbstractArray{<:Real}, ::AbstractModel) = nothing
 
 function check_belongs_to_model(f::AbstractArray, model::AbstractModel)
     for func in f
