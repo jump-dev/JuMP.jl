@@ -285,7 +285,7 @@ julia> set_attribute(
 
 | Backend | Julia Package | Attribute value | How it computes derivatives |
 | ------- | ------------- | --------------- | --------------------------- |
-| [AMPL Solver Library](https://github.com/ampl/asl) | [AmplNLReader.jl](https://github.com/JuliaSmoothOptimizers/AmplNLReader.jl) | `AmplNLReader.Mode()` | Evaluates derivatives of scalar nonlinear expressions written in AMPL's NL file format. |
+| [AMPL Solver Library](https://github.com/ampl/asl) | [AmplNLReader.jl](https://github.com/JuliaSmoothOptimizers/AmplNLReader.jl) | `AmplNLReader.Mode()` | Uses AMPL's automatic differentiation backend to compute first- and second-order derivatives. |
 | [ArrayDiff.jl](https://github.com/blegat/ArrayDiff.jl) | | `ArrayDiff.Mode()` | Extends sparse reverse-mode AD to array operations. |
 | [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) | [GenOpt.jl](https://github.com/blegat/GenOpt.jl) | `GenOpt.DifferentiationBackend(ad)` | Applies the chosen AD backend to groups of similar constraints and terms in sums. |
 | [ExaModels.jl](https://github.com/madsuite-org/ExaModels.jl) | | `ExaModels.Mode()` | Evaluates groups of similar expressions in parallel on the CPU, or on a GPU selected with the `device` keyword. |
