@@ -12,7 +12,7 @@
 # **Learning intentions:**
 # * Prevent simultaneous charging and discharging using complementarity.
 # * Bridge complementarity to a mixed-integer formulation for HiGHS.
-# * Select a Fischer–Burmeister reformulation using a bridge attribute.
+# * Select a Fischer-Burmeister reformulation using a bridge attribute.
 # * Pass complementarity constraints to the specialized solver CCOpt.
 
 # ## Required packages
@@ -36,7 +36,7 @@ import Test
 
 # Our model is a deterministic simplification of the storage model in Section 3
 # of [Chancelier2026](@cite).
-# Their model includes uncertain prices, bid–ask spreads, and risk preferences.
+# Their model includes uncertain prices, bid-ask spreads, and risk preferences.
 # Here, we assume known prices and maximize trading revenue over six one-hour
 # periods. The data are illustrative, rather than observations from a market.
 
