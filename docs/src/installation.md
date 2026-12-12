@@ -261,6 +261,44 @@ and [NLPModelsAlgencan.jl](https://github.com/pjssilva/NLPModelsAlgencan.jl).
 Consult the [JuliaSmoothOptimizers documentation](https://jso.dev) for a complete
 list of solvers.
 
+## [Automatic differentiation backends](@id jump_ad_backends)
+
+Some nonlinear solvers let you choose the automatic differentiation (AD)
+backend that computes derivatives of the objective and constraints. For example,
+to use symbolic differentiation with Ipopt, set the
+[`MOI.AutomaticDifferentiationBackend`](@ref) attribute before adding variables
+or constraints.
+
+```jldoctest
+julia> using JuMP
+
+julia> import Ipopt
+
+julia> model = Model(Ipopt.Optimizer);
+
+julia> set_attribute(
+           model,
+           MOI.AutomaticDifferentiationBackend(),
+           MOI.Nonlinear.SymbolicMode(),
+       )
+```
+
+| Backend | Julia Package | Attribute value | How it computes derivatives |
+| ------- | ------------- | --------------- | --------------------------- |
+| [AMPL Solver Library](https://github.com/ampl/asl) | [AmplNLReader.jl](https://github.com/JuliaSmoothOptimizers/AmplNLReader.jl) | `AmplNLReader.Mode()` | Uses AMPL's automatic differentiation backend to compute first- and second-order derivatives. |
+| [ArrayDiff.jl](https://github.com/blegat/ArrayDiff.jl) | | `ArrayDiff.Mode()` | Extends sparse reverse-mode AD to array operations. |
+| [DifferentiationInterface.jl](https://github.com/JuliaDiff/DifferentiationInterface.jl) | [GenOpt.jl](https://github.com/blegat/GenOpt.jl) | `GenOpt.DifferentiationBackend(ad)` | Applies the DifferentiationInterface backend `ad` to groups of similar constraints and terms in sums. |
+| [ExaModels.jl](https://github.com/madsuite-org/ExaModels.jl) | | `ExaModels.Mode()` | Evaluates groups of similar expressions in parallel on the CPU, or on a GPU selected with the `device` keyword. |
+| [MOI.Nonlinear.ReverseAD](@ref ReverseAD) | [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl) | `MOI.Nonlinear.SparseReverseMode()` | Default backend. |
+| [MOI.Nonlinear.SymbolicAD](@ref Use-SymbolicAD-with-JuMP) | [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl) | `MOI.Nonlinear.SymbolicMode()` | Reuses symbolic derivatives for constraints with the same expression structure. |
+
+When the `Julia Package` column is empty, the backend itself is the package.
+The two `MOI.Nonlinear` backends come with JuMP. To use an external backend,
+install and import its Julia package. For example, to use ForwardDiff with
+GenOpt, import `GenOpt`, `DifferentiationInterface`, and `ForwardDiff`, then pass
+`GenOpt.DifferentiationBackend(DifferentiationInterface.AutoForwardDiff())`
+as the attribute value.
+
 ## Common installation issues
 
 !!! tip
