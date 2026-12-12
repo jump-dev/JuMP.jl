@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
- - Added support for complex constraints in primal_feasibility_report (#4274)
+ - Added support for complex constraints in [`primal_feasibility_report`](@ref)
+   (#4274)
  - Added support for converting an affine expression to a variable (#4276)
 
 ### Fixed
