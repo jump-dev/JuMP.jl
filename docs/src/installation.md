@@ -261,7 +261,7 @@ and [NLPModelsAlgencan.jl](https://github.com/pjssilva/NLPModelsAlgencan.jl).
 Consult the [JuliaSmoothOptimizers documentation](https://jso.dev) for a complete
 list of solvers.
 
-## Automatic differentiation backends
+## [Automatic differentiation backends](@id jump_ad_backends)
 
 Some nonlinear solvers let you choose the automatic differentiation (AD)
 backend that computes derivatives of the objective and constraints. For example,

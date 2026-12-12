@@ -205,7 +205,7 @@ decide which expressions to extract as common subexpressions.
 
 JuMP's default backend, [ReverseAD](@ref), computes sparse first- and
 second-order derivatives of nonlinear expressions. See the table of
-[automatic differentiation backends](@ref Automatic-differentiation-backends)
+[automatic differentiation backends](@ref jump_ad_backends)
 to choose a different backend for your solver.
 
 For a tutorial on how to construct and query the derivatives, see
