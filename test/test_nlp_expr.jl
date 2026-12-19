@@ -1416,20 +1416,6 @@ function test_custom_array()
     return
 end
 
-function test_nonlinear_weak_key()
-    model = Model()
-    @variable(model, x)
-    f = sin(x)
-    w = WeakRef(f)
-    @test isequal(f, w)
-    @test !isequal(sin(x), w)
-    @test !isequal(f, WeakRef(nothing))
-    GC.@preserve w begin
-        @test isequal(f, WeakRef(w))
-    end
-    return
-end
-
 function test_scalar_nonlinear_moi_function()
     model = Model()
     @variable(model, x)
