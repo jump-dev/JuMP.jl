@@ -743,7 +743,7 @@ end
 
 function Base.show(io::IO, x::_NonlinearParameterIO)
     for (k, v) in object_dictionary(x.model)
-        if v == NonlinearParameter(x.model, x.value)
+        if v === NonlinearParameter(x.model, x.value)
             return print(io, "$k")
         end
     end
@@ -1062,7 +1062,7 @@ end
 
 function function_string(::MIME, p::NonlinearParameter)
     for (k, v) in object_dictionary(p.model)
-        if v == p
+        if v === p
             return "$k == $(value(p))"
         end
     end
