@@ -227,6 +227,17 @@ end
 
 moi_function_type(::Type{<:GenericNonlinearExpr}) = MOI.ScalarNonlinearFunction
 
+# The subexpression cache is a WeakKeyDict. A hit compares the expression
+# with itself. Avoid dispatching on the untyped WeakRef value in that case
+# so that new equality methods do not invalidate cache lookups.
+function Base.isequal(x::GenericNonlinearExpr, y::WeakRef)
+    v = y.value
+    if x === v
+        return true
+    end
+    return isequal(x, v)
+end
+
 function moi_function(model::GenericModel, f::GenericNonlinearExpr{V}) where {V}
     if (cache = get(model.subexpressions, f, nothing)) !== nothing
         return cache
